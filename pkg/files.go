@@ -214,7 +214,7 @@ func GetFileInfos(pattern string, limit int, isRemote bool, sshConfig *SSHConfig
 		linesCount, fileSize, err := FileStats(filePath, isRemote, sshConfig)
 		if err != nil {
 			if errors.Is(err, io.EOF) {
-				slog.Warn("File is empty", "filePath", filePath)
+				//slog.Warn("File is empty", "filePath", filePath)
 				linesCount = 0
 				fileSize = 0
 			} else {
