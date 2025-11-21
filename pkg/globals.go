@@ -20,7 +20,7 @@ func WatchFilePaths(seconds int64, filePaths SliceFlags, sshPaths SliceFlags, do
 	defer ticker.Stop()
 
 	for range ticker.C {
-		slog.Info("Checking for filepaths", "interval", interval)
+		slog.Debug("Checking for filepaths", "interval", interval)
 		UpdateGlobalFilePaths(filePaths, sshPaths, dockerPaths, limit)
 	}
 }
