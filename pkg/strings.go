@@ -61,57 +61,46 @@ func CleanString(input string) string {
 	return string(cleaned)
 }
 
-// JudgeLogLevel returns the log level based on the content of the log line if the format is consistent
+// Updated JudgeLogLevel to make log level detection more relaxed
 func JudgeLogLevel(line string, keywordPosition int) string {
 	line = strings.ToLower(line) // Convert the line to lowercase for easier comparison
 
 	// Keywords for different log levels
-	successKeywords := []string{"success", "SUCCESS", "succ", "SUCC", "Success"}
-	infoKeywords := []string{"info", "inf", "INFO", "INF", "Info", "Inf"}
-	errorKeywords := []string{"error", "err", "fail", "ERROR", "ERR", "FAIL", "Error", "Err", "Fail"}
-	warnKeywords := []string{"warn", "warning", "alert", "wrn", "WARN", "WARNING", "ALERT", "Wrn", "Wrning", "Alert"}
-	dangerKeywords := []string{"danger", "fatal", "severe", "critical", "DANGER", "FATAL", "SEVERE", "CRITICAL", "Danger", "Fatal", "Severe", "Critical"}
-	debugKeywords := []string{"debug", "dbg", "DEBUG", "DBG", "Debug"}
+	successKeywords := []string{"success", "succ"}
+	infoKeywords := []string{"info", "inf"}
+	errorKeywords := []string{"error", "err", "fail"}
+	warnKeywords := []string{"warn", "warning", "alert", "wrn"}
+	dangerKeywords := []string{"danger", "fatal", "severe", "critical"}
+	debugKeywords := []string{"debug", "dbg"}
 
-	// Helper function to check if a keyword is at a specific position
-	isKeywordAtPosition := func(line, keyword string, position int) bool {
-		return strings.Index(line, keyword) == position
+	// Helper function to check if a keyword exists anywhere in the line
+	containsKeyword := func(line string, keywords []string) bool {
+		for _, keyword := range keywords {
+			if strings.Contains(line, keyword) {
+				return true
+			}
+		}
+		return false
 	}
 
-	// Check for keywords at the specified position
-	for _, keyword := range successKeywords {
-		if isKeywordAtPosition(line, keyword, keywordPosition) {
-			return "success"
-		}
+	// Check for keywords in the line
+	if containsKeyword(line, successKeywords) {
+		return "success"
 	}
-	for _, keyword := range infoKeywords {
-		if isKeywordAtPosition(line, keyword, keywordPosition) {
-			return "info"
-		}
+	if containsKeyword(line, infoKeywords) {
+		return "info"
 	}
-
-	for _, keyword := range errorKeywords {
-		if isKeywordAtPosition(line, keyword, keywordPosition) {
-			return "error"
-		}
+	if containsKeyword(line, errorKeywords) {
+		return "error"
 	}
-
-	for _, keyword := range warnKeywords {
-		if isKeywordAtPosition(line, keyword, keywordPosition) {
-			return "warn"
-		}
+	if containsKeyword(line, warnKeywords) {
+		return "warn"
 	}
-
-	for _, keyword := range dangerKeywords {
-		if isKeywordAtPosition(line, keyword, keywordPosition) {
-			return "danger"
-		}
+	if containsKeyword(line, dangerKeywords) {
+		return "danger"
 	}
-
-	for _, keyword := range debugKeywords {
-		if isKeywordAtPosition(line, keyword, keywordPosition) {
-			return "debug"
-		}
+	if containsKeyword(line, debugKeywords) {
+		return "debug"
 	}
 
 	// Default log level if no keywords match
