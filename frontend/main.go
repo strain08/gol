@@ -68,26 +68,32 @@ func main() {
 
 func setFilePaths() {
 	// convenient method support for gol *logs
-	if len(os.Args) > 1 {
-		filePaths := pkg.SliceFlags{}
-		for _, arg := range os.Args[1:] {
-			// ignore background process flag
-			if arg == "&" {
-				continue
-			}
-			// Check if the argument is a flag (starts with '-')
-			if strings.HasPrefix(arg, "-") {
-				// If a flag is found, reset filePaths to an empty slice and break the loop
-				filePaths = []string{}
-				break
-			}
-			// Append argument to filePaths if it's not a flag
-			filePaths = append(filePaths, arg)
+	filePaths := pkg.SliceFlags{}
+
+	for i := 1; i < len(os.Args); i++ {
+		arg := os.Args[i]
+
+		// Ignore background process flag
+		if arg == "&" {
+			continue
 		}
-		// If filePaths is not empty, set f.filePaths to filePaths
-		if len(filePaths) > 0 {
-			f.filePaths = filePaths
+
+		// Skip flags and their associated values
+		if strings.HasPrefix(arg, "-") {
+			// Check if the flag has an associated value
+			if i+1 < len(os.Args) && !strings.HasPrefix(os.Args[i+1], "-") {
+				i++ // Skip the value of the flag
+			}
+			continue
 		}
+
+		// Append argument to filePaths if it's not a flag or flag value
+		filePaths = append(filePaths, arg)
+	}
+
+	// If filePaths is not empty, set f.filePaths to filePaths
+	if len(filePaths) > 0 {
+		f.filePaths = filePaths
 	}
 
 	// Append GlobalPipeTmpFilePath to f.filePaths if it's not empty
