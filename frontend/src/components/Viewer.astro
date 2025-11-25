@@ -8,13 +8,14 @@ import Alpine from "@components/Alpine.astro";
 <div class="w-full h-full flex flex-col lg:flex-row" id="data">
   <!-- File List Section -->
   <div class="bg-white dark:bg-gray-800 lg:rounded-lg shadow-sm p-6 overflow-y-auto"
-       :style="window.innerWidth < 1024 ? `height: ${resize.fileListHeight}px width: ${resize.fileListWidth}px` : `width: ${resize.fileListWidth}px`">
-    <Inputs />
+       :style="window.innerWidth < 1024 ? `height: ${resize.fileListHeight}px, width: ${resize.fileListWidth}px` : `width: ${resize.fileListWidth}px`">
+    <Inputs/>
   </div>
 
   <!-- Resizable Divider -->
-  <div class="w-full h-1.5 lg:w-1.5 lg:h-auto bg-gray-700 cursor-row-resize lg:cursor-col-resize"
-       @mousedown="resize.startResizing($event)"></div>
+  <div class="w-full h-1.5 lg:w-1.5 lg:h-auto  cursor-row-resize lg:cursor-col-resize"
+       @mousedown="resize.startResizing($event)">
+  </div>
 
   <!-- Log Lines Section -->
   <div class="bg-white dark:bg-gray-800 lg:rounded-lg shadow-sm p-6 flex-1 overflow-y-auto flex-1">
